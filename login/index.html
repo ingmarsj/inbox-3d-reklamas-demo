@@ -1098,8 +1098,7 @@ post('ready');
     document.querySelectorAll('#adBtns button').forEach(b=>b.classList.toggle('on',b.dataset.id===ad));
     document.querySelectorAll('#styBtns button').forEach(b=>b.classList.toggle('on',b.dataset.s===style));
     history.replaceState(null,'','#'+ad+(style==='mirror'?'-mirror':''));
-    bg.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><base href="'+location.href.split('#')[0]+'"><style>'+SRC.css+'</style></head><body><script>'+SRC.ads+'\nwindow.AD=window.ADS["'+ad+'"];window.AD_STYLE="'+style+'";'+SC+'<script>'+SRC.bg+SC+'<div style="position:fixed;left:12px;top:auto;bottom:10px;z-index:9300;font:600 11px ui-monospace,Menlo,monospace;color:#fff;background:rgba(20,21,25,.85);padding:6px 10px;border-radius:7px;max-width:60vw;line-height:1.4">KONCEPCIJAS DEMO · inbox 3D reklāmas formāts · zīmoli tikai ilustrācijai, nav īsta kampaņa · <a href="../" style="color:#7fdcff">→ portāla demo</a></div>
-</body></html>';
+    bg.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><base href="'+location.href.split('#')[0]+'"><style>'+SRC.css+'</style></head><body><script>'+SRC.ads+'\nwindow.AD=window.ADS["'+ad+'"];window.AD_STYLE="'+style+'";'+SC+'<script>'+SRC.bg+SC+'</body></html>';
   }
   addEventListener('message',e=>{ if(e.source!==bg.contentWindow||!e.data||e.data.ns!==NS) return; if(e.data.type==='ready'){ layout(); sendPtr(); } });
   function sendPtr(){ raf=false; send('pointer',{nx:Math.max(-1,Math.min(1,pointer.x/innerWidth*2-1)), ny:Math.max(-1,Math.min(1,pointer.y/innerHeight*2-1))}); }
@@ -1119,5 +1118,6 @@ post('ready');
 })();
 </script>
 
+<div style="position:fixed;left:12px;bottom:10px;z-index:9300;font:600 11px ui-monospace,Menlo,monospace;color:#fff;background:rgba(20,21,25,.85);padding:5px 9px;border-radius:7px;max-width:calc(100vw - 190px);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">KONCEPCIJAS DEMO · inbox 3D reklāmas formāts · zīmoli tikai ilustrācijai, nav īsta kampaņa · <a href="../" style="color:#7fdcff">→ portāla demo</a></div>
 </body>
 </html>
