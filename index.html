@@ -1766,8 +1766,7 @@ post('ready');
   const SRC={css:$('src-css').textContent, ads:$('src-ads').textContent, tower:$('src-tower').textContent, overlay:$('src-overlay').textContent};
   const AD_LIST=[['luminor','Luminor'],['cupra','CUPRA'],['bite','Bite'],['laima','Laima'],['circlek','Circle K']];
   const SC='<'+'/script>';
-  const doc=(id,engine)=>'<!DOCTYPE html><html><head><meta charset="utf-8"><base href="'+location.href.split('#')[0]+'"><style>'+SRC.css+'</style></head><body><script>'+SRC.ads+'\nwindow.AD=window.ADS["'+id+'"];window.AD_STYLE="'+style+'";'+SC+'<script>'+engine+SC+'<div style="position:fixed;left:12px;top:auto;bottom:10px;z-index:9300;font:600 11px ui-monospace,Menlo,monospace;color:#fff;background:rgba(20,21,25,.85);padding:6px 10px;border-radius:7px;max-width:60vw;line-height:1.4">KONCEPCIJAS DEMO · inbox 3D reklāmas formāts · zīmoli tikai ilustrācijai, nav īsta kampaņa · <a href="login/" style="color:#7fdcff">→ login lapas demo</a></div>
-</body></html>';
+  const doc=(id,engine)=>'<!DOCTYPE html><html><head><meta charset="utf-8"><base href="'+location.href.split('#')[0]+'"><style>'+SRC.css+'</style></head><body><script>'+SRC.ads+'\nwindow.AD=window.ADS["'+id+'"];window.AD_STYLE="'+style+'";'+SC+'<script>'+engine+SC+'</body></html>';
 
   const tower=$('tower'), slot=$('adslot'), news=document.querySelector('.col-carousel');
   const logEl=$('log3d'), ovlabel=$('ovlabel');
@@ -1848,5 +1847,6 @@ post('ready');
 })();
 </script>
 
+<div style="position:fixed;left:12px;bottom:10px;z-index:9300;font:600 11px ui-monospace,Menlo,monospace;color:#fff;background:rgba(20,21,25,.85);padding:5px 9px;border-radius:7px;max-width:calc(100vw - 190px);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">KONCEPCIJAS DEMO · inbox 3D reklāmas formāts · zīmoli tikai ilustrācijai, nav īsta kampaņa · <a href="login/" style="color:#7fdcff">→ login lapas demo</a></div>
 </body>
 </html>
